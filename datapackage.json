@@ -1,0 +1,833 @@
+{
+  "name": "france-first-names",
+  "title": "First Names Given in France, Year by Year",
+  "description": "Every first name given to three or more girls or boys in France each year since 1900, with its count and rank. In 1900 one girl in five was called Marie. In 2025 the top name went to about one in 90.",
+  "keywords": [
+    "first names france",
+    "french baby names",
+    "popular french names",
+    "prénoms france",
+    "insee prénoms",
+    "fichier des prénoms",
+    "baby name popularity by year",
+    "most popular names in france"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DataHub's compilation and documentation only; INSEE's data stays under the Licence Ouverte 2.0"
+    },
+    {
+      "name": "Licence Ouverte 2.0",
+      "path": "https://www.insee.fr/fr/information/2008466",
+      "title": "Licence Ouverte / Open Licence version 2.0 (Etalab), for INSEE's data. Source: Insee"
+    }
+  ],
+  "sources": [
+    {
+      "title": "INSEE, Fichier des prénoms (first names file), national file",
+      "path": "https://www.insee.fr/fr/statistiques/8595130"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 600,
+    "gate": {
+      "dateField": "year",
+      "maxKeyLoss": 0,
+      "resources": {
+        "top-ten-share": {
+          "minRows": 252,
+          "key": [
+            "year",
+            "sex"
+          ]
+        },
+        "top-ten-names": {
+          "minRows": 2520,
+          "key": [
+            "year",
+            "sex",
+            "rank"
+          ]
+        },
+        "well-known-names": {
+          "minRows": 756,
+          "key": [
+            "year",
+            "name"
+          ]
+        },
+        "girls-names": {
+          "minRows": 385000,
+          "key": [
+            "year",
+            "sex",
+            "name"
+          ],
+          "maxKeyLoss": 0.02
+        },
+        "boys-names": {
+          "minRows": 325000,
+          "key": [
+            "year",
+            "sex",
+            "name"
+          ],
+          "maxKeyLoss": 0.02
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/top-ten-share.csv",
+      "name": "top-ten-share",
+      "title": "Share of babies given a top-ten name, girls and boys, each year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of birth.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "girl or boy.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "girl",
+                "boy"
+              ]
+            }
+          },
+          {
+            "name": "babies_counted",
+            "type": "integer",
+            "description": "All babies of that sex in INSEE's file for that year. Names given once or twice are left out. Before 1946 this is well below the number of births.",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "different_names",
+            "type": "integer",
+            "description": "Number of different names given to three or more babies.",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "top_ten_babies",
+            "type": "integer",
+            "description": "Babies given one of the year's ten most popular names.",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "top_ten_share_percent",
+            "type": "number",
+            "description": "Those babies as a percent of babies_counted.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "top_name",
+            "type": "string",
+            "description": "The most popular name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "top_name_count",
+            "type": "integer",
+            "description": "Babies given the most popular name.",
+            "constraints": {
+              "required": true,
+              "minimum": 5
+            }
+          },
+          {
+            "name": "top_name_share_percent",
+            "type": "number",
+            "description": "Those babies as a percent of babies_counted.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "sex"
+        ]
+      }
+    },
+    {
+      "path": "data/top-ten-names.csv",
+      "name": "top-ten-names",
+      "title": "The ten most popular names for girls and boys, each year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of birth.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "girl or boy.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "girl",
+                "boy"
+              ]
+            }
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "1 to 10, INSEE's own rank.",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 10
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "First name in capitals, as INSEE writes it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "Babies given the name, rounded by INSEE to the nearest 5.",
+            "constraints": {
+              "required": true,
+              "minimum": 5
+            }
+          },
+          {
+            "name": "share_percent",
+            "type": "number",
+            "description": "Percent of the babies of that sex counted that year.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "sex",
+          "rank"
+        ]
+      }
+    },
+    {
+      "path": "data/well-known-names.csv",
+      "name": "well-known-names",
+      "title": "Six well-known names, each year since 1900",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of birth.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "The name in its most common spelling. Spellings that differ only in accents are added together.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "girl or boy.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "girl",
+                "boy"
+              ]
+            }
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "Babies given the name. Blank where INSEE lists none, which means none, one or two.",
+            "constraints": {
+              "minimum": 5
+            }
+          },
+          {
+            "name": "share_percent",
+            "type": "number",
+            "description": "Percent of the babies of that sex counted that year. Blank where count is blank.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "spellings",
+            "type": "string",
+            "description": "The spellings INSEE lists that year, joined with a plus sign."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "name"
+        ]
+      }
+    },
+    {
+      "path": "data/girls-names.csv",
+      "name": "girls-names",
+      "title": "Every girls' name given to three or more babies, each year since 1900",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of birth.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "girl or boy.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "girl",
+                "boy"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "First name in capitals, exactly as INSEE writes it, accents included. Each spelling is its own name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "INSEE's rank among names for that sex and year, from exact counts (1 = most given). Exact ties are put in random order.",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "Babies given the name, rounded by INSEE to the nearest 5.",
+            "constraints": {
+              "required": true,
+              "minimum": 5
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "sex",
+          "name"
+        ]
+      }
+    },
+    {
+      "path": "data/boys-names.csv",
+      "name": "boys-names",
+      "title": "Every boys' name given to three or more babies, each year since 1900",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of birth.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "girl or boy.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "girl",
+                "boy"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "First name in capitals, exactly as INSEE writes it, accents included. Each spelling is its own name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "INSEE's rank among names for that sex and year, from exact counts (1 = most given). Exact ties are put in random order.",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "description": "Babies given the name, rounded by INSEE to the nearest 5.",
+            "constraints": {
+              "required": true,
+              "minimum": 5
+            }
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "sex",
+          "name"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "top-ten-share-over-time",
+      "title": "In 1900, 45% of girls in France got one of the ten most popular names. In 2025 it was 9%",
+      "description": "Share of babies given one of that year's ten most popular names, girls and boys. For boys it peaked at half in 1945. Shares are of the babies in INSEE's file, which leaves out names given only once or twice and, before 1946, many of the people born.",
+      "resources": [
+        "top-ten-share"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "right": 80
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.top_ten_share_percent)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.sex === 'girl' ? 'Girls' : 'Boys'",
+            "as": "who"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.who + ' ' + format(datum.v, '.0f') + '%'",
+            "as": "lab"
+          },
+          {
+            "calculate": "format(datum.v, '.0f') + '%'",
+            "as": "pct"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "domainMin": 1900,
+              "nice": false,
+              "zero": false
+            },
+            "axis": {
+              "format": "d",
+              "tickCount": 7,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Share of girls or boys, %",
+            "scale": {
+              "domain": [
+                0,
+                55
+              ]
+            },
+            "axis": {
+              "tickCount": 6
+            }
+          },
+          "color": {
+            "field": "who",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Girls",
+                "Boys"
+              ],
+              "range": [
+                "#2563eb",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "who",
+                  "title": "Sex"
+                },
+                {
+                  "field": "v",
+                  "title": "Top-ten share, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1900 && datum.who === 'Girls'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 3,
+              "dy": -12,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1900 && datum.who === 'Boys'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 3,
+              "dy": 17,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1945 && datum.who === 'Boys'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -11,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "pct"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "names-that-came-and-went",
+      "title": "Nathalie went to 31,000 girls in 1966. In 2025 it went to about 10",
+      "description": "Babies given each name, 1950 to 2025. Nathalie, Stéphanie and Kevin rose and fell within a few decades. Each was given to fewer babies at its height than the one before. Spellings that differ only in accents, such as Kevin and Kévin, are added together.",
+      "resources": [
+        "well-known-names"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "right": 20
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1950"
+          },
+          {
+            "calculate": "upper(slice(datum.name, 0, 1)) + lower(slice(datum.name, 1))",
+            "as": "who"
+          },
+          {
+            "filter": {
+              "field": "who",
+              "oneOf": [
+                "Nathalie",
+                "Stéphanie",
+                "Kevin",
+                "Emma"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.count)",
+            "as": "n"
+          },
+          {
+            "filter": "isValid(datum.n) && datum.n > 0"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "n",
+                "as": "top"
+              }
+            ],
+            "groupby": [
+              "who"
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "domainMin": 1950,
+              "nice": false,
+              "zero": false
+            },
+            "axis": {
+              "format": "d",
+              "tickCount": 7,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Babies given the name",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "tickCount": 5,
+              "format": ",d"
+            }
+          },
+          "color": {
+            "field": "who",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Nathalie",
+                "Stéphanie",
+                "Kevin",
+                "Emma"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d",
+                "#2563eb",
+                "#6b7280"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "who",
+                  "title": "Name"
+                },
+                {
+                  "field": "n",
+                  "title": "Babies",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.n === datum.top"
+              },
+              {
+                "joinaggregate": [
+                  {
+                    "op": "min",
+                    "field": "yr",
+                    "as": "peak"
+                  }
+                ],
+                "groupby": [
+                  "who"
+                ]
+              },
+              {
+                "filter": "datum.yr === datum.peak"
+              },
+              {
+                "calculate": "datum.who + ', ' + format(round(datum.n / 1000) * 1000, ',d') + ' in ' + datum.yr",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": -8,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "prenoms-nat_csv.zip",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/8595130/prenoms-2025-nat_csv.zip",
+      "page": "https://www.insee.fr/fr/statistiques/8595130",
+      "edition": 2025,
+      "bytes": 4348158,
+      "updatedByInsee": "2026-07-16",
+      "sha256": "4c3662bbc75a021a2203b9bed0beff7e85c7928779b88602814ed407cfee512e"
+    }
+  ]
+}
