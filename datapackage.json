@@ -624,7 +624,7 @@
             },
             "encoding": {
               "text": {
-                "field": "lab"
+                "field": "pct"
               }
             }
           },
@@ -644,7 +644,7 @@
             },
             "encoding": {
               "text": {
-                "field": "lab"
+                "field": "pct"
               }
             }
           },
